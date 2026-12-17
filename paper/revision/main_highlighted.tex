@@ -1,0 +1,640 @@
+%DIF 1-2c1
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL /tmp/hl/old.tex   Thu Dec 17 19:00:49 2026
+%DIF ADD /tmp/hl/new.tex   Thu Dec 17 19:00:49 2026
+%DIF < % IEEE ICORT 2027, based on the IEEE conference template (Overleaf "IEEE Conference Template").
+%DIF < % Placeholders marked \tbd{} are filled in before submission.
+%DIF -------
+% IITCEE 2027 camera-ready (paper 1870), IEEE conference template (IEEEtran, conference mode). %DIF > 
+%DIF -------
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs,multirow}
+% no hyperref: EDAS rejects PDF links and bookmarks
+\usepackage{url}
+%DIF 13-14c12-13
+%DIF < % DOUBLE-BLIND REVIEW COPY (default, also in Overleaf). For the camera-ready version with the
+%DIF < % author names, delete the next line.
+%DIF -------
+% Camera-ready copy with author names. For an anonymous review copy, compile with %DIF > 
+%   pdflatex "\def\blindreview{}\input{main}" %DIF > 
+%DIF -------
+% second row of author blocks, centred like the first
+\makeatletter
+\newcommand{\linebreakand}{\end{@IEEEauthorhalign}\hfill\mbox{}\par\vspace{-4pt}\mbox{}\hfill\begin{@IEEEauthorhalign}}
+\makeatother
+\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
+% slightly tighter float spacing so all figures fit the 6-page limit
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF PREAMBLE: changes shown in red, removed text omitted
+\RequirePackage{xcolor} %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{{\color{red}#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{} %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{{\color{red}#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF END PREAMBLE %DIF PREAMBLE
+%DIF LISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_BOLD %DIF PREAMBLE
+  % unfortunately \bfseries cannot be combined with ttfamily without extra packages %DIF PREAMBLE
+  % also morecomment=[il] is broken as of v1.5b of listings at least %DIF PREAMBLE
+  % workaround: plot in white with tiny font %DIF PREAMBLE
+  % morecomment=[il]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{white}\tiny]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\sffamily\bfseries]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\begin{document}
+\DIFaddbegin \bstctlcite{IEEEexample:BSTcontrol}
+\DIFaddend 
+
+\title{Train as Experts, Deploy as Dense: Sequence-Level Mixture-of-LoRA Adaptation of a 4-bit Vision-Language Model for Edge Devices}
+
+%DIF <  Double-blind review copy: compile with  pdflatex "\def\blindreview{}\input{main}"
+\ifdefined\blindreview
+\author{\IEEEauthorblockN{Anonymous Authors}
+\IEEEauthorblockA{Affiliation withheld for double-blind review}}
+\else
+\author{\IEEEauthorblockN{\textbf{Harsh Raj}\textsuperscript{1}}
+\IEEEauthorblockA{Instrumentation \& Control Engineering Department \\
+Netaji Subhas University of Technology \\
+New Delhi, India-110078 \\
+harsh.raj.ug23@nsut.ac.in \\
+\underline{0009-0000-3091-1946}}
+\and
+\IEEEauthorblockN{\textbf{Saurav Kumar}\textsuperscript{2}}
+\IEEEauthorblockA{Instrumentation \& Control Engineering Department \\
+Netaji Subhas University of Technology \\
+New Delhi, India-110078 \\
+saurav.kumar\_ug23@nsut.ac.in \\
+\underline{0009-0003-2525-1316}}
+\linebreakand
+\IEEEauthorblockN{\textbf{Rumeshi Mittal}\textsuperscript{3}}
+\IEEEauthorblockA{Instrumentation \& Control Engineering Department \\
+Netaji Subhas University of Technology \\
+New Delhi, India-110078 \\
+rumeshi.mittal.ug23@nsut.ac.in \\
+\underline{0009-0001-0925-6542}}
+\and
+\IEEEauthorblockN{\textbf{Vicky Suri}\textsuperscript{4}}
+\IEEEauthorblockA{Instrumentation \& Control Engineering Department \\
+Netaji Subhas University of Technology \\
+New Delhi, India-110078 \\
+vickysuri@nsut.ac.in}
+}
+\fi
+\IEEEaftertitletext{\vspace{-1.6\baselineskip}}
+
+\maketitle
+
+\begin{abstract}
+Vision-language models (VLMs) can read documents and charts and reason about scenes, but they are large,
+and serving several tasks on one small device usually means \DIFdelbegin \DIFdel{storing }\DIFdelend several models. We adapt \DIFaddbegin \DIFadd{a 4-bit
+}\DIFaddend Qwen2-VL-2B \DIFdelbegin \DIFdel{, quantised to 4 bits, }\DIFdelend to document VQA, chart QA and visual spatial reasoning with a mixture of LoRA experts
+(MoE-LoRA) whose router reads the question once and picks one expert for the whole answer. Training runs
+on \DIFdelbegin \DIFdel{a single }\DIFdelend \DIFaddbegin \DIFadd{one }\DIFaddend 16\,GB T4 GPU \DIFdelbegin \DIFdel{, }\DIFdelend with the full-precision model as a distillation teacher. On held-out test data this
+sequence-level MoE-LoRA \DIFdelbegin \DIFdel{is as accurate as }\DIFdelend \DIFaddbegin \DIFadd{matches }\DIFaddend a dense LoRA of the same rank (\textminus0.7 points, 95\% CI
+[\textminus1.7, +0.4], three seeds), \DIFdelbegin \DIFdel{yet }\DIFdelend \DIFaddbegin \DIFadd{and }\DIFaddend its experts line up with the tasks without \DIFdelbegin \DIFdel{ever seeing a task label,
+carrying about }\DIFdelend \DIFaddbegin \DIFadd{task labels,
+carrying }\DIFaddend ten times more task information than token-level experts. \DIFdelbegin \DIFdel{Since every request uses a single }\DIFdelend \DIFaddbegin \DIFadd{As each request uses one }\DIFaddend expert,
+the experts fold into \DIFdelbegin \DIFdel{ordinary }\DIFdelend \DIFaddbegin \DIFadd{plain }\DIFaddend per-task checkpoints \DIFdelbegin \DIFdel{with no loss: }\DIFdelend \DIFaddbegin \DIFadd{that cost exactly as much as the 4-bit base }\DIFaddend on a 4\,GB
+GTX~1650 laptop GPU \DIFdelbegin \DIFdel{the folded model costs exactly what the 4-bit
+base costs }\DIFdelend (2.0\,GB peak, 18.8 tokens/s)\DIFdelbegin \DIFdel{, while }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend keeping the router adds 11\% memory and \DIFdelbegin \DIFdel{slows decoding
+by }\DIFdelend 24\% \DIFdelbegin \DIFdel{. With }\DIFdelend \DIFaddbegin \DIFadd{decode
+time. On an }\DIFaddend HQQ 4-bit \DIFdelbegin \DIFdel{quantisation}\DIFdelend \DIFaddbegin \DIFadd{base}\DIFaddend , MoE-LoRA \DIFdelbegin \DIFdel{reaches }\DIFdelend \DIFaddbegin \DIFadd{scores }\DIFaddend 79.6\DIFdelbegin \DIFdel{points}\DIFdelend , 2.8 \DIFaddbegin \DIFadd{points }\DIFaddend above the
+original full-precision model (95\% CI [+0.4, +5.2]), while peak GPU memory \DIFdelbegin \DIFdel{drops }\DIFdelend \DIFaddbegin \DIFadd{falls }\DIFaddend from 4.2\,GB to
+1.9\,GB\DIFdelbegin \DIFdel{; the
+full-precision model does not even fit on the 4\,GB GPU. We also tried }\DIFdelend \DIFaddbegin \DIFadd{. }\DIFaddend MoPEQ-style per-layer bit allocation \DIFdelbegin \DIFdel{. It }\DIFdelend helps the untuned model \DIFdelbegin \DIFdel{a little at every memory budget }\DIFdelend \DIFaddbegin \DIFadd{slightly }\DIFaddend (+1.2 to +2.2 points\DIFdelbegin \DIFdel{, not
+significant on its own}\DIFdelend ),
+stops helping \DIFdelbegin \DIFdel{once the adapters are trained, and goes badly wrong }\DIFdelend \DIFaddbegin \DIFadd{after fine-tuning, and fails }\DIFaddend when sensitivity comes from a cheap \DIFdelbegin \DIFdel{Hessian-trace }\DIFdelend \DIFaddbegin \DIFadd{Hessian }\DIFaddend estimate.
+\end{abstract}
+
+\begin{IEEEkeywords}
+vision-language models, mixture of experts, LoRA, quantization, edge deployment, knowledge distillation
+\end{IEEEkeywords}
+
+\section{Introduction}
+Compact VLMs such as Qwen2-VL-2B~\cite{wang2024qwen2vl} \DIFdelbegin \DIFdel{can read documents and charts and reason about
+scenes, so they are natural }\DIFdelend \DIFaddbegin \DIFadd{are }\DIFaddend candidates for offline use on laptops,
+embedded boards and field equipment\DIFdelbegin \DIFdel{.
+Two things get in the way}\DIFdelend \DIFaddbegin \DIFadd{, but two problems remain}\DIFaddend . The full-precision weights \DIFdelbegin \DIFdel{alone }\DIFdelend take about
+4.1\,GB, \DIFdelbegin \DIFdel{and }\DIFdelend \DIFaddbegin \DIFadd{more than }\DIFaddend many edge GPUs have\DIFdelbegin \DIFdel{4\,GB or less. And a single device is often asked to do several different jobs: one }\DIFdelend \DIFaddbegin \DIFadd{, and one device often has several jobs: a }\DIFaddend shared model tends to
+lose accuracy, while one model per job multiplies storage.
+
+\DIFdelbegin \DIFdel{Low-rank adapters (LoRA )~\cite{hu2022lora} trained on top of }\DIFdelend \DIFaddbegin \DIFadd{LoRA on }\DIFaddend a 4-bit base\DIFdelbegin \DIFdel{(QLoRA)~\cite{dettmers2023qlora} make }\DIFdelend \DIFaddbegin \DIFadd{~\cite{hu2022lora,dettmers2023qlora} makes }\DIFaddend training cheap enough for one small GPU\DIFdelbegin \DIFdel{. Mixtures }\DIFdelend \DIFaddbegin \DIFadd{,
+and mixtures }\DIFaddend of LoRA experts~\cite{zadouri2023molora,dou2023loramoe} \DIFdelbegin \DIFdel{tackle the multi-task problem by giving the model several adapters and a router, much like sparse mixture-of-experts layers~\cite{shazeer2017moe,fedus2022switch}.
+The catch is deployment: }\DIFdelend \DIFaddbegin \DIFadd{handle several tasks with a router.
+But }\DIFaddend a live router and extra experts cost memory and latency, which an edge device can least afford, and
+token-level routers rarely \DIFdelbegin \DIFdel{end up with }\DIFdelend \DIFaddbegin \DIFadd{produce }\DIFaddend experts that match \DIFdelbegin \DIFdel{recognisable tasks. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{We ask whether }\DIFdelend \DIFaddbegin \DIFadd{recognizable tasks. Can }\DIFaddend MoE-LoRA \DIFdelbegin \DIFdel{can }\DIFdelend be trained with multi-task capacity and \DIFdelbegin \DIFdel{then }\DIFdelend shipped at the cost of the base model\DIFdelbegin \DIFdel{. Concretely, we contribute}\DIFdelend \DIFaddbegin \DIFadd{? Our
+contributions are}\DIFaddend :
+\begin{itemize}
+\item A MoE-LoRA layer for the MLP blocks of a 4-bit VLM whose router \DIFdelbegin \DIFdel{decides once per request , }\DIFdelend \DIFaddbegin \DIFadd{picks one expert per request }\DIFaddend from
+the question text, \DIFdelbegin \DIFdel{which expert to use, }\DIFdelend trained with top-$k$ distillation from the full-precision model on one T4 GPU.
+\item A three-seed \DIFdelbegin \DIFdel{comparison on held-out test data against }\DIFdelend \DIFaddbegin \DIFadd{test comparison with }\DIFaddend dense LoRA (same rank and same parameter count) and
+token-level routing, \DIFdelbegin \DIFdel{with }\DIFdelend \DIFaddbegin \DIFadd{using }\DIFaddend paired bootstrap tests.
+\item Evidence that the per-request router finds the tasks by itself (0.48 vs 0.05 bits of task--expert
+mutual information) and that its experts fold into plain per-task checkpoints \DIFdelbegin \DIFdel{, which }\DIFdelend \DIFaddbegin \DIFadd{that }\DIFaddend run on a 4\,GB laptop
+GPU with no overhead over the base model.
+\item A memory--accuracy study \DIFdelbegin \DIFdel{against the unquantised model, }\DIFdelend covering per-component and MoPEQ-style per-layer mixed precision: \DIFdelbegin \DIFdel{with }\DIFdelend \DIFaddbegin \DIFadd{on }\DIFaddend an
+HQQ base the adapted model \DIFdelbegin \DIFdel{is significantly more accurate than }\DIFdelend \DIFaddbegin \DIFadd{beats }\DIFaddend fp16 \DIFaddbegin \DIFadd{by 2.8 points }\DIFaddend (\DIFdelbegin \DIFdel{$+2.8$ points , }\DIFdelend $p=0.01$) \DIFdelbegin \DIFdel{with }\DIFdelend \DIFaddbegin \DIFadd{while }\DIFaddend peak GPU memory \DIFdelbegin \DIFdel{cut }\DIFdelend \DIFaddbegin \DIFadd{drops }\DIFaddend from 4.2\,GB
+to 1.9\,GB.
+\end{itemize}
+
+\section{Related Work}
+\textbf{\DIFdelbegin \DIFdel{Parameter-efficient adaptation}\DIFdelend \DIFaddbegin \DIFadd{Small VLMs}\DIFaddend .} \DIFaddbegin \DIFadd{Qwen2-VL-2B~\cite{wang2024qwen2vl} and SmolVLM~\cite{marafioti2025smolvlm} target
+limited memory, and MoE-LLaVA~\cite{lin2024moellava} adds sparse experts to a VLM at a fixed number of
+active parameters. They train new models; we adapt an existing one.
+}
+
+\DIFadd{\textbf{LoRA and mixtures of LoRA experts.} }\DIFaddend LoRA~\cite{hu2022lora} learns low-rank updates to frozen
+weights\DIFdelbegin \DIFdel{; }\DIFdelend \DIFaddbegin \DIFadd{, trained by }\DIFaddend QLoRA~\cite{dettmers2023qlora} \DIFdelbegin \DIFdel{trains them on top of }\DIFdelend \DIFaddbegin \DIFadd{on }\DIFaddend a 4-bit NF4 base, \DIFdelbegin \DIFdel{which we adopt. MoPEQ~\cite{chitty2025mopeq}
+assigns mixed bit widths to the experts of large pretrained MoE VLMs by sensitivity; our small experts
+are folded away (Section~\ref{sec:concl}), so we keep them in full precision and study mixed precision of the base. \textbf{Mixture of experts.} Sparsely gated }\DIFdelend \DIFaddbegin \DIFadd{as here. Sparse }\DIFaddend MoE
+layers~\DIFdelbegin \DIFdel{\cite{shazeer2017moe} and Switch
+Transformers~\cite{fedus2022switch} route tokens to experts }\DIFdelend \DIFaddbegin \DIFadd{\cite{shazeer2017moe,fedus2022switch} route tokens }\DIFaddend with load-balancing losses; router
+$z$-losses~\cite{zoph2022stmoe} \DIFdelbegin \DIFdel{stabilise training}\DIFdelend \DIFaddbegin \DIFadd{stabilize them}\DIFaddend . Mixtures of LoRA experts apply \DIFdelbegin \DIFdel{the idea }\DIFdelend \DIFaddbegin \DIFadd{this }\DIFaddend to
+adapters~\DIFdelbegin \DIFdel{\cite{zadouri2023molora,dou2023loramoe}. These works route at token level }\DIFdelend \DIFaddbegin \DIFadd{\cite{zadouri2023molora,dou2023loramoe,wu2024mole}; LLaVA-MoLE~\cite{chen2024llavamole} puts
+top-1 LoRA experts in a VLM's MLPs to reduce instruction-data conflicts. All of them
+route each token }\DIFaddend and keep the router at inference. \DIFdelbegin \DIFdel{We route at sequence level and fold experts away for deployment. We distil}\DIFdelend \DIFaddbegin \DIFadd{Task-MoE~\cite{kudugunta2021taskmoe} routed translation
+models by a given task id to extract small sub-networks for serving. We apply this to LoRA experts on a
+quantized VLM, learn the route from the question, and fold the chosen expert into the base, with
+distillation}\DIFaddend ~\cite{hinton2015distilling} from the \DIFdelbegin \DIFdel{unquantised modelinto the }\DIFdelend \DIFaddbegin \DIFadd{unquantized model.
+}
+
+\DIFadd{\textbf{Quantizing VLMs for the edge.} AWQ~\cite{lin2024awq} and HQQ~\cite{badri2023hqq} bring LLM
+weights to 4 bits; MQuant~\cite{yu2025mquant} brings static post-training quantization to VLMs. SPEED-Q~\cite{guo2026speedq} targets 1--2B VLMs, whose vision and language parts
+differ in sensitivity, with staged training and distillation. Shin et al.~\cite{shin2026rethinking}
+quantize the parts of small VLMs separately on Jetson boards; INT4 saves memory but dequantization can
+slow decoding. MoPEQ~\cite{chitty2025mopeq} gives the experts of large pretrained MoE
+VLMs mixed bit widths chosen by Hessian sensitivity, and QUAD~\cite{vajrala2026quad} keeps one quantized
+base on mobile NPUs and swaps LoRA adapters per image-generation task. Table~\ref{tab:compare} compares
+them. Like~\cite{guo2026speedq,shin2026rethinking}, we see vision and language suffer differently from }\DIFaddend 4-bit\DIFdelbegin \DIFdel{student}\DIFdelend \DIFaddbegin \DIFadd{,
+which saves memory rather than time; unlike them, we add multi-task experts and test on a 4\,GB laptop GPU}\DIFaddend .
+
+\DIFaddbegin \begin{table}[t]
+\centering
+\caption{\DIFaddFL{Comparison with related approaches.}}
+\label{tab:compare}
+\setlength{\tabcolsep}{1.5pt}
+\scriptsize
+\color{red}\begin{tabular}{llll}
+\toprule
+\DIFaddFL{Method }& \DIFaddFL{Routing }& \DIFaddFL{Base weights }& \DIFaddFL{Served as }\\
+\midrule
+\DIFaddFL{QLoRA~\cite{dettmers2023qlora} }& \DIFaddFL{none (1 adapter) }& \DIFaddFL{4-bit }& \DIFaddFL{adapter/folded }\\
+\DIFaddFL{(LLaVA-)MoLE~\cite{wu2024mole,chen2024llavamole} }& \DIFaddFL{per token }& \DIFaddFL{unquantized }& \DIFaddFL{router + experts }\\
+\DIFaddFL{Task-MoE~\cite{kudugunta2021taskmoe} }& \DIFaddFL{per task (given id) }& \DIFaddFL{unquantized }& \DIFaddFL{task sub-network }\\
+\DIFaddFL{MoPEQ~\cite{chitty2025mopeq} }& \DIFaddFL{per token (pretrained) }& \DIFaddFL{mixed precision }& \DIFaddFL{all experts }\\
+\DIFaddFL{SPEED-Q~\cite{guo2026speedq} }& \DIFaddFL{none }& \DIFaddFL{low-bit }& \DIFaddFL{dense model }\\
+\DIFaddFL{QUAD~\cite{vajrala2026quad} }& \DIFaddFL{none (task adapters) }& \DIFaddFL{quantized }& \DIFaddFL{base + LoRA swap }\\
+\DIFaddFL{\textbf{Ours} }& \DIFaddFL{per request (learned) }& \DIFaddFL{4-bit NF4/HQQ }& \DIFaddFL{folded per task }\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\DIFaddend \section{Method}
+\begin{figure*}[t]
+\centering
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=\textwidth]{figs/architecture.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=0.84\textwidth]{figs/architecture.pdf}
+\DIFaddendFL \caption{(a) Training: \DIFdelbeginFL \DIFdelFL{the 4-bit base is }\DIFdelendFL frozen\DIFdelbeginFL \DIFdelFL{and }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{, }\DIFaddendFL shared \DIFaddbeginFL \DIFaddFL{4-bit base}\DIFaddendFL ; each language-model MLP \DIFdelbeginFL \DIFdelFL{carries }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{has }\DIFaddendFL four LoRA experts, and a
+sequence-level router picks one \DIFdelbeginFL \DIFdelFL{expert }\DIFdelendFL per request from the pooled prompt. (b) Deployment: the chosen expert is
+folded into the weights, giving a standard \DIFaddbeginFL \DIFaddFL{per-task }\DIFaddendFL checkpoint \DIFdelbeginFL \DIFdelFL{per task with
+}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{at }\DIFaddendFL the cost of the base model.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Shared-base MoE-LoRA layer}
+Fig.~\ref{fig:arch} \DIFdelbegin \DIFdel{summarises }\DIFdelend \DIFaddbegin \DIFadd{summarizes }\DIFaddend the approach. Each MLP block of the language model,
+$y=W_d\,(\sigma(W_g x)\odot W_u x)$, keeps its frozen 4-bit weights and receives $E$ LoRA experts on each
+of \DIFdelbegin \DIFdel{the }\DIFdelend \DIFaddbegin \DIFadd{its }\DIFaddend three projections:
+\begin{equation}
+W_p' x = W_p x + \sum_{e=1}^{E} g_e(x)\, s\, B_{p,e} A_{p,e}\, x,\quad p\in\{g,u,d\},
+\end{equation}
+with rank $r$, scale $s=\alpha/r$ and gate vector $g(x)$. \DIFdelbegin \DIFdel{Because the }\DIFdelend \DIFaddbegin \DIFadd{The }\DIFaddend frozen projection is computed once\DIFdelbegin \DIFdel{and left
+unscaled,
+setting every }\DIFdelend \DIFaddbegin \DIFadd{, unscaled,
+so zero }\DIFaddend $B$ \DIFdelbegin \DIFdel{to zero }\DIFdelend gives back the base model exactly. The $E$ adapters of a
+projection are stored stacked \DIFdelbegin \DIFdel{, }\DIFdelend and the gate \DIFdelbegin \DIFdel{is applied }\DIFdelend \DIFaddbegin \DIFadd{acts }\DIFaddend as a block mask on the rank dimension, so the cost equals
+one LoRA of rank $Er$ \DIFdelbegin \DIFdel{without a }\DIFdelend \DIFaddbegin \DIFadd{with no }\DIFaddend loop over experts. For the selected top-$k$ experts the gate is
+$g_e=(E/k)\,p_e$, where $p$ is the router's softmax output; \DIFdelbegin \DIFdel{a dense LoRA baseline is the special }\DIFdelend \DIFaddbegin \DIFadd{dense LoRA is the }\DIFaddend case $E=1$.
+
+\subsection{Token-level vs sequence-level routing}
+A token-level router, as in standard MoE, \DIFdelbegin \DIFdel{looks at every token's hidden state and }\DIFdelend may pick a different expert for \DIFdelbegin \DIFdel{each}\DIFdelend \DIFaddbegin \DIFadd{every token}\DIFaddend . Our
+sequence-level router decides once per request\DIFdelbegin \DIFdel{. It }\DIFdelend \DIFaddbegin \DIFadd{: it }\DIFaddend averages the layer input over the
+\emph{text} tokens of the prompt, ignoring image tokens, runs the router on that average, and keeps the
+chosen expert for the whole sequence. The choice is made \DIFdelbegin \DIFdel{during }\DIFdelend \DIFaddbegin \DIFadd{at }\DIFaddend prefill and reused while decoding\DIFdelbegin \DIFdel{,
+so the generated answer has no say in it. Because a single }\DIFdelend \DIFaddbegin \DIFadd{. One }\DIFaddend decision per sample makes per-batch load statistics meaningless at
+batch size 1, \DIFaddbegin \DIFadd{so }\DIFaddend the load-balancing loss $E\sum_e \bar u_e \bar p_e$ uses an exponential moving average
+$\bar u$ of expert usage (decay 0.99); a router $z$-loss~\cite{zoph2022stmoe} is added.
+
+\subsection{Training objective}
+The loss is $\mathcal{L}=\mathcal{L}_{CE}+\lambda_{KD}\mathcal{L}_{KD}+\lambda_{lb}\mathcal{L}_{lb}+\lambda_z\mathcal{L}_z$,
+\DIFdelbegin \DIFdel{computed }\DIFdelend on answer tokens only. The teacher is the same model in fp16 without \DIFdelbegin \DIFdel{quantisation. We }\DIFdelend \DIFaddbegin \DIFadd{quantization; we }\DIFaddend cache its top-50
+probabilities at temperature $T=2$ for every answer token. At $T=2$ \DIFdelbegin \DIFdel{the top-50 tokens }\DIFdelend \DIFaddbegin \DIFadd{these }\DIFaddend cover only 44\% of the
+probability mass on average, so \DIFdelbegin \DIFdel{renormalising }\DIFdelend \DIFaddbegin \DIFadd{renormalizing }\DIFaddend them would distort the teacher. We instead \DIFdelbegin \DIFdel{lump }\DIFdelend \DIFaddbegin \DIFadd{put }\DIFaddend the
+remaining mass \DIFdelbegin \DIFdel{into }\DIFdelend \DIFaddbegin \DIFadd{in }\DIFaddend one ``tail'' bucket and take $\mathcal{L}_{KD}$ as the exact KL divergence between
+teacher and student over these $k{+}1$ buckets, scaled by $T^2$.
+
+\subsection{Folding experts for deployment}
+In \emph{fixed} mode the gate is a constant vector $\bar g$\DIFaddbegin \DIFadd{, }\DIFaddend and each projection's update is the dense
+matrix $\sum_e \bar g_e s B_e A_e$, \DIFdelbegin \DIFdel{which is }\DIFdelend added to the \DIFdelbegin \DIFdel{unquantised }\DIFdelend \DIFaddbegin \DIFadd{unquantized }\DIFaddend base weights and saved as a standard Qwen2-VL
+checkpoint. A \emph{task profile} uses, \DIFdelbegin \DIFdel{for each }\DIFdelend \DIFaddbegin \DIFadd{per }\DIFaddend layer, the expert \DIFdelbegin \DIFdel{that }\DIFdelend the router chose most often for that
+task on the \DIFdelbegin \DIFdel{development }\DIFdelend \DIFaddbegin \DIFadd{dev }\DIFaddend set, with its mean gate\DIFdelbegin \DIFdel{value}\DIFdelend ; a \emph{full merge} uses the expected gate over all \DIFdelbegin \DIFdel{development }\DIFdelend \DIFaddbegin \DIFadd{dev }\DIFaddend samples. With sequence-level routing a request uses exactly one expert per layer, so a
+task profile reproduces the routed computation whenever the router \DIFdelbegin \DIFdel{'s choice }\DIFdelend agrees with the profile.
+
+\section{Experimental Setup}
+\textbf{Data.} 400/50/200 training/development/test samples per task from DocVQA~\cite{mathew2021docvqa}
+(document\_ocr), ChartQA~\cite{masry2022chartqa} (chart\_qa) and VSR~\cite{liu2023vsr}
+(spatial\_reasoning), 1200/150/600 in total. Metrics: ANLS~\cite{biten2019stvqa} for documents, relaxed
+accuracy for charts and \DIFdelbegin \DIFdel{accuracy on }\DIFdelend True/False \DIFaddbegin \DIFadd{accuracy }\DIFaddend for VSR; we report their macro average. The development set
+(50 \DIFdelbegin \DIFdel{samples }\DIFdelend per task, where a few points \DIFdelbegin \DIFdel{on one task }\DIFdelend are a handful of questions) \DIFdelbegin \DIFdel{is used only for epochselection}\DIFdelend \DIFaddbegin \DIFadd{only selects the epoch}\DIFaddend ; all comparisons use
+the four times larger test set.
+
+\textbf{Model and training.} Qwen2-VL-2B-Instruct with the language model in 4-bit NF4 (double
+\DIFdelbegin \DIFdel{quantisation}\DIFdelend \DIFaddbegin \DIFadd{quantization}\DIFaddend , fp16 compute). Images are resized \DIFdelbegin \DIFdel{by the processor }\DIFdelend to at most 401{,}408 pixels (``512\,px''), chosen by a
+\DIFdelbegin \DIFdel{resolution }\DIFdelend sweep on the base model (dev macro 70.5/75.9/76.5 at 256/512/768\,px). Variants:
+\emph{dense16} (LoRA rank 16, 14.1M parameters), \emph{dense64} (rank 64, 56.4M, parameter-matched to the
+MoE), \emph{moe} (4 experts of rank 16, top-1, token-level routing, 56.6M) and \emph{moe\_seq} (the same
+with sequence-level routing). AdamW, learning rate $2\times10^{-4}$ ($10^{-3}$ for routers), cosine
+schedule with 5\% warm-up, batch 1 with 8-step accumulation, 2 epochs, gradient checkpointing;
+$\lambda_{KD}=1$, $\lambda_{lb}=0.01$, $\lambda_z=10^{-3}$. \DIFdelbegin \DIFdel{One }\DIFdelend \DIFaddbegin \DIFadd{A }\DIFaddend run takes 64--69 \DIFdelbegin \DIFdel{minutes }\DIFdelend \DIFaddbegin \DIFadd{min }\DIFaddend on one T4. \DIFdelbegin \DIFdel{We ran seeds }\DIFdelend \DIFaddbegin \DIFadd{Seeds: }\DIFaddend 0--2
+for dense16 and moe\_seq, 0--1 for moe\DIFdelbegin \DIFdel{and seed }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend 0 for dense64; reruns reproduce scores to the last digit. Significance: paired bootstrap over test samples (stratified by task, 10{,}000 resamples, \DIFdelbegin \DIFdel{per-sample }\DIFdelend scores
+averaged over seeds).
+
+\textbf{Hardware.} Training and evaluation: NVIDIA T4 (16\,GB); edge: HP Victus laptop, GTX~1650
+(4\,GB, no tensor cores), Intel i5-12450H, 8\,GB RAM. Greedy decoding, batch 1.
+
+\section{Results}
+\subsection{Accuracy \DIFaddbegin \DIFadd{and comparison with prior designs}\DIFaddend }
+\begin{table}[t]
+\centering
+\caption{Held-out test accuracy (\%). Number of seeds in parentheses; macro is mean $\pm$ s.d.\ over
+seeds. $\Delta$: difference to dense16 with 95\% paired bootstrap CI.}
+\label{tab:main}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lccccc}
+\toprule
+Model & Chart & Doc & Spatial & Macro & $\Delta$ [95\% CI] \\
+\midrule
+Base (4-bit) & 72.0 & 82.2 & 60.5 & 71.6 & $-6.8$ [$-9.7,-4.1$] \\
+dense16 (3) & 73.5 & 83.5 & 78.2 & \textbf{78.4}\scriptsize{$\pm$0.7} & -- \\
+dense64 (1) & 76.5 & 83.0 & 75.0 & 78.2 & $-0.2$ [$-2.4,+2.0$] \\
+moe, token (2) & 74.5 & 83.3 & 73.2 & 77.0\scriptsize{$\pm$0.9} & $-1.4$ [$-2.7,0.0$] \\
+moe\_seq (3) & 73.0 & 84.4 & 75.8 & 77.7\scriptsize{$\pm$0.9} & $-0.7$ [$-1.7,+0.4$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every adapter improves the 4-bit base \DIFdelbegin \DIFdel{model }\DIFdelend by 6--7 points (Table~\ref{tab:main}). \DIFdelbegin \DIFdel{The
+sequence-level }\DIFdelend \DIFaddbegin \DIFadd{Sequence-level }\DIFaddend MoE is
+statistically \DIFdelbegin \DIFdel{indistinguishable from dense LoRA, while }\DIFdelend \DIFaddbegin \DIFadd{tied with dense LoRA; }\DIFaddend token-level routing is measurably worse ($-1.4$, CI upper bound 0.0). A four times larger dense adapter (dense64) brings no gain, so adapter capacity does
+not limit accuracy \DIFdelbegin \DIFdel{in this setting}\DIFdelend \DIFaddbegin \DIFadd{here}\DIFaddend . moe\_seq led on the development set (84.8 vs 84.6) but not on test, so we do not
+claim that MoE improves accuracy. \DIFaddbegin \DIFadd{Table~\ref{tab:main} is also a same-setup comparison with prior
+designs: dense16 is QLoRA~\cite{dettmers2023qlora}, and the token-level moe follows
+(LLaVA-)MoLE~\cite{wu2024mole,chen2024llavamole} (top-1 LoRA experts in the MLPs, token routing);
+Section~\ref{sec:mixed} adds MoPEQ's allocation. Scores published for other models
+are not comparable (other splits, prompts and scoring).
+}\DIFaddend 
+
+\begin{figure}[t]
+\centering
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=\columnwidth]{figs/per_task.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=0.82\columnwidth]{figs/per_task.pdf}
+\DIFaddendFL \caption{Test score per task (adapted models: mean and s.d.\DIFaddbeginFL \DIFaddFL{\ }\DIFaddendFL over three seeds). \DIFdelbeginFL \DIFdelFL{Adapters recover most of
+the 4-bit loss on spatial reasoning; the }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{The }\DIFaddendFL HQQ-based MoE-LoRA
+(Section~\ref{sec:mixed}) is the only variant that also \DIFdelbeginFL \DIFdelFL{exceeds the full-precision model }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{beats full precision }\DIFaddendFL on charts.}
+\label{fig:pertask}
+\end{figure}
+
+\DIFaddbegin \DIFadd{Per task (}\DIFaddend Fig.~\ref{fig:pertask}\DIFdelbegin \DIFdel{breaks the scores down by task. Quantisation }\DIFdelend \DIFaddbegin \DIFadd{), quantization }\DIFaddend hurts spatial reasoning most (69.0 to 60.5), and
+every adapter more than recovers it.
+
+\subsection{Expert \DIFdelbegin \DIFdel{specialisation}\DIFdelend \DIFaddbegin \DIFadd{specialization}\DIFaddend }
+\begin{table}[t]
+\centering
+\caption{Task--expert mutual information (bits; max.\ $\log_2 3=1.585$), development set, mean over 28 layers.}
+\label{tab:mi}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Routing & Seed 0 & Seed 1 & Seed 2 \\
+\midrule
+Token-level (moe) & 0.051 & 0.046 & -- \\
+Sequence-level (moe\_seq) & 0.526 & 0.469 & 0.436 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:mi} measures how much the router's choice reveals about the task\DIFdelbegin \DIFdel{: token-level }\DIFdelend \DIFaddbegin \DIFadd{. Token-level }\DIFaddend routing
+spreads every task over all experts\DIFdelbegin \DIFdel{, while }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend sequence-level routing carries about ten times more task
+information in every seed\DIFdelbegin \DIFdel{without ever seeing a task label}\DIFdelend \DIFaddbegin \DIFadd{, without task labels}\DIFaddend . In the most \DIFdelbegin \DIFdel{specialised }\DIFdelend \DIFaddbegin \DIFadd{specialized }\DIFaddend layer of seed 0,
+charts, documents and spatial questions go to three different experts in 100\%, 84\% and 94\% of cases.
+\DIFdelbegin \DIFdel{Charts }\DIFdelend \DIFaddbegin \DIFadd{Elsewhere charts }\DIFaddend and documents often share an expert\DIFdelbegin \DIFdel{in other layers, consistent with both requiring }\DIFdelend \DIFaddbegin \DIFadd{, as both need }\DIFaddend text reading. Which layers
+\DIFdelbegin \DIFdel{specialise varies between seeds}\DIFdelend \DIFaddbegin \DIFadd{specialize varies by seed}\DIFaddend ; some collapse to one expert and act as a dense LoRA \DIFdelbegin \DIFdel{. }\DIFdelend \DIFaddbegin \DIFadd{(}\DIFaddend Fig.~\ref{fig:routing}\DIFdelbegin \DIFdel{shows the per-layer picture over all seeds}\DIFdelend \DIFaddbegin \DIFadd{)}\DIFaddend .
+
+\begin{figure*}[t]
+\centering
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=\textwidth]{figs/routing_mi.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=0.78\textwidth]{figs/routing_mi.pdf}
+\DIFaddendFL \caption{Left: \DIFaddbeginFL \DIFaddFL{task--expert }\DIFaddendFL mutual information \DIFdelbeginFL \DIFdelFL{between task and chosen expert }\DIFdelendFL in each of the 28 language layers (\DIFdelbeginFL \DIFdelFL{development }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{dev }\DIFaddendFL set; line = mean\DIFdelbeginFL \DIFdelFL{over seeds}\DIFdelendFL ,
+band = range \DIFdelbeginFL \DIFdelFL{across }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{over }\DIFaddendFL seeds). Right: share of each task's prompts sent to each expert in the most
+task-specific layer of sequence-level routing (layer 18).}
+\label{fig:routing}
+\end{figure*}
+
+\subsection{Folding experts into standard checkpoints}
+For moe\_seq, per-task profile checkpoints score 76.9, 78.2 and 77.5 on test for seeds 0--2, against
+76.9, 78.7 and 77.6 for the routed models (mean $-0.2$). \DIFdelbegin \DIFdel{A single }\DIFdelend \DIFaddbegin \DIFadd{One }\DIFaddend full merge without task information
+loses 0.7 points on dev (83.9 vs 84.6).
+\DIFdelbegin \DIFdel{Each profile is a standard Qwen2-VL checkpoint.
+}\DIFdelend 
+
+\subsection{Edge deployment}
+\begin{table}[t]
+\centering
+\caption{GTX 1650 (4\,GB) laptop GPU, 4-bit weights, fp32 compute, batch 1. Folded models have the
+adapters merged into the base weights, so they are identical in size to the base model.}
+\label{tab:edge}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Model & Peak VRAM & Latency & Decode \\
+\midrule
+Base & 2054\,MiB & 3.09\,s & 18.8 tok/s \\
+moe\_seq, routed & 2278\,MiB & 3.25\,s & 14.2 tok/s \\
+moe\_seq, folded & 2054\,MiB & 3.08\,s & 18.8 tok/s \\
+dense16, folded & 2054\,MiB & 3.08\,s & 18.7 tok/s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A folded checkpoint has exactly the memory and speed of the base model (Table~\ref{tab:edge}), while
+keeping the router costs 11\% more memory and 24\% slower decoding. About 2.9\,s of the 3.1\,s latency is
+\DIFdelbegin \DIFdel{the prefillpass}\DIFdelend \DIFaddbegin \DIFadd{prefill}\DIFaddend , dominated by the vision encoder, so \DIFdelbegin \DIFdel{the number of image tokens is the main lever for latency }\DIFdelend \DIFaddbegin \DIFadd{image tokens are the main latency lever}\DIFaddend . The fp16 model \DIFdelbegin \DIFdel{'s }\DIFdelend \DIFaddbegin \DIFadd{(}\DIFaddend 4.1\,GB of weights\DIFdelbegin \DIFdel{do }\DIFdelend \DIFaddbegin \DIFadd{) does }\DIFaddend not fit this GPU\DIFdelbegin \DIFdel{'s 4\,GB. Without }\DIFdelend \DIFaddbegin \DIFadd{. Lacking }\DIFaddend tensor cores, \DIFaddbegin \DIFadd{it runs }\DIFaddend fp16 matrix
+\DIFdelbegin \DIFdel{multiplication here is }\DIFdelend \DIFaddbegin \DIFadd{products }\DIFaddend about five times slower than fp32, so fp32 compute with 4-bit weights cuts time to first token
+from 12.8 to 3.0\,s at equal accuracy for 0.5\,GB more memory.
+
+\subsection{Accuracy versus memory and resolution}
+Table~\ref{tab:eff} compares our models with the \DIFdelbegin \DIFdel{unquantised }\DIFdelend \DIFaddbegin \DIFadd{unquantized }\DIFaddend model (fp16 weights and compute, 512\,px)\DIFdelbegin \DIFdel{on the test set; }\DIFdelend \DIFaddbegin \DIFadd{,
+and }\DIFaddend Fig.~\ref{fig:accmem} places every \DIFdelbegin \DIFdel{evaluated }\DIFdelend configuration on the accuracy--memory plane. A 512\,px image gives
+440.6 visual tokens, a 256\,px one 241.7 ($-45\%$)\DIFdelbegin \DIFdel{. For }\DIFdelend \DIFaddbegin \DIFadd{; for }\DIFaddend 256\,px we rebuilt the teacher cache and
+\DIFdelbegin \DIFdel{trained }\DIFdelend \DIFaddbegin \DIFadd{retrained }\DIFaddend moe\_seq and dense16 \DIFdelbegin \DIFdel{with the same recipe }\DIFdelend (three seeds; 42 and 36 \DIFdelbegin \DIFdel{minutes
+}\DIFdelend \DIFaddbegin \DIFadd{min }\DIFaddend per run instead of about 65).
+
+\begin{figure}[t]
+\centering
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=0.9\columnwidth]{figs/acc_vs_memory.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=0.74\columnwidth]{figs/acc_vs_memory.pdf}
+\DIFaddendFL \caption{Test macro score \DIFdelbeginFL \DIFdelFL{versus }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{vs.\ }\DIFaddendFL peak GPU memory \DIFdelbeginFL \DIFdelFL{during evaluation }\DIFdelendFL for all configurations (base models \DIFdelbeginFL \DIFdelFL{without adapters, MoPEQ-style }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{and }\DIFaddendFL KL plans without
+adapters\DIFdelbeginFL \DIFdelFL{, and }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{; }\DIFaddendFL adapted models \DIFdelbeginFL \DIFdelFL{with }\DIFdelendFL $\pm1$ s.d.\ over three seeds). \DIFdelbeginFL \DIFdelFL{The dotted line marks the unquantised }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Dotted: }\DIFaddendFL fp16 model\DIFdelbeginFL \DIFdelFL{, the }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{; }\DIFaddendFL dashed\DIFdelbeginFL \DIFdelFL{line the }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{: }\DIFaddendFL 4\,GB \DIFdelbeginFL \DIFdelFL{of the }\DIFdelendFL GTX~1650.}
+\label{fig:accmem}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Test accuracy (\%) and T4 GPU memory against the \DIFdelbeginFL \DIFdelFL{unquantised }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{unquantized }\DIFaddendFL model. $\Delta$: difference to
+fp16 at 512\,px with 95\% paired bootstrap CI. 512\,px adapter rows are from Table~\ref{tab:main}.}
+\label{tab:eff}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Model & px & Chart & Doc & Spatial & Macro & Peak \\
+\midrule
+fp16 (original) & 512 & 76.5 & 84.9 & 69.0 & 76.8 & 4325\,MiB \\
+4-bit base & 512 & 72.0 & 82.2 & 60.5 & 71.6 & 1566\,MiB \\
+4-bit base & 256 & 70.5 & 72.8 & 58.5 & 67.3 & -- \\
+\midrule
+dense16 & 512 & 73.5 & 83.5 & 78.2 & \textbf{78.4} & $\approx$1.6\,GB \\
+moe\_seq & 512 & 73.0 & 84.4 & 75.8 & 77.7 & $\approx$1.75\,GB \\
+dense16 & 256 & 70.0 & 74.7 & 75.7 & 73.4 & 1588\,MiB \\
+moe\_seq & 256 & 71.7 & 75.0 & 77.0 & 74.6 & 1753\,MiB \\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize $\Delta$ vs fp16: 4-bit base 512 $-5.2$ [$-7.8,-2.7$]; dense16@256 $-3.3$ [$-6.3,-0.4$];
+moe\_seq@256 $-2.2$ [$-5.1,+0.7$].
+\end{table}
+
+\DIFdelbegin \DIFdel{Quantising to 4-bit }\DIFdelend \DIFaddbegin \DIFadd{Going to 4 bits }\DIFaddend cuts weight memory from 4213 \DIFdelbegin \DIFdel{\,MiB }\DIFdelend to 1390\,MiB but costs 5.2 points. The adapters recover this\DIFdelbegin \DIFdel{loss}\DIFdelend : at 512\,px dense16 (78.4) and moe\_seq (77.7) \DIFdelbegin \DIFdel{score on par with or above the unquantised }\DIFdelend \DIFaddbegin \DIFadd{match or exceed the unquantized }\DIFaddend model (76.8;
+$+1.6$ and $+0.9$, 95\% CIs $[-0.8,+4.0]$ and $[-1.4,+3.2]$, \DIFdelbegin \DIFdel{so }\DIFdelend not significant) \DIFdelbegin \DIFdel{while using }\DIFdelend \DIFaddbegin \DIFadd{with }\DIFaddend about $2.6\times$ less
+weight and peak memory. The gain comes mostly from spatial reasoning (+7 to +9 points), where fine-tuning
+teaches the yes/no answer format; document OCR stays slightly below the \DIFdelbegin \DIFdel{unquantised }\DIFdelend \DIFaddbegin \DIFadd{unquantized }\DIFaddend model.
+
+Halving the image budget is harder\DIFdelbegin \DIFdel{. At }\DIFdelend \DIFaddbegin \DIFadd{: at }\DIFaddend 256\,px document OCR falls by about 10 points for every model,
+\DIFdelbegin \DIFdel{since }\DIFdelend \DIFaddbegin \DIFadd{as }\DIFaddend small text becomes unreadable, while spatial reasoning is unaffected. Sequence-level MoE-LoRA stays within
+noise of the \DIFdelbegin \DIFdel{unquantised }\DIFdelend \DIFaddbegin \DIFadd{unquantized }\DIFaddend model ($-2.2$, CI includes zero) and 1.2 points ahead of dense16 (higher on all
+three tasks), which \DIFdelbegin \DIFdel{is }\DIFdelend \DIFaddbegin \DIFadd{falls }\DIFaddend significantly below it\DIFdelbegin \DIFdel{; task }\DIFdelend \DIFaddbegin \DIFadd{. Task }\DIFaddend experts seem to help most on compressed input, though
+three seeds are too few to call the 1.2-point gap significant. \DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend On the T4, 4-bit inference is no faster
+than fp16 (0.49--0.56 vs 0.50\,s per answer); the gain is memory\DIFdelbegin \DIFdel{, which decides whether a model fits the 4\,GB GTX~1650.
+}\DIFdelend \DIFaddbegin \DIFadd{.
+}\DIFaddend 
+
+\subsection{Where the 4-bit loss comes from}
+Table~\ref{tab:vis} keeps one \DIFdelbegin \DIFdel{component }\DIFdelend \DIFaddbegin \DIFadd{part }\DIFaddend of the base in fp16 and \DIFdelbegin \DIFdel{quantises }\DIFdelend \DIFaddbegin \DIFadd{quantizes }\DIFaddend the rest to NF4 (test, 512\,px).
+\DIFdelbegin \DIFdel{Both components contribute: an }\DIFdelend \DIFaddbegin \DIFadd{An }\DIFaddend fp16 vision encoder recovers 1.7 of the 5.2 points lost to 4-bit \DIFdelbegin \DIFdel{quantisation }\DIFdelend for 949\,MiB, an fp16 language
+model 3.2 points for 1875\,MiB\DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{: }\DIFaddend about the same gain per megabyte. The vision
+encoder matters most for \DIFdelbegin \DIFdel{document and chart reading}\DIFdelend \DIFaddbegin \DIFadd{documents and charts}\DIFaddend , the language model for spatial reasoning. After
+fine-tuning \DIFdelbegin \DIFdel{, however, }\DIFdelend the difference almost vanishes: with an fp16 vision encoder dense16 reaches 78.6 (vs 78.4\DIFdelbegin \DIFdel{with a 4-bit encoder}\DIFdelend )
+and moe\_seq 78.0 (vs 77.7) \DIFdelbegin \DIFdel{, }\DIFdelend for about 1\,GB more memory. Trained on the \DIFdelbegin \DIFdel{quantised }\DIFdelend \DIFaddbegin \DIFadd{quantized }\DIFaddend encoder with
+distillation\DIFdelbegin \DIFdel{from the fp16 model}\DIFdelend , the adapters absorb the \DIFdelbegin \DIFdel{quantisation }\DIFdelend \DIFaddbegin \DIFadd{quantization }\DIFaddend error, so \DIFdelbegin \DIFdel{a }\DIFdelend uniform 4-bit \DIFdelbegin \DIFdel{base }\DIFdelend is the better edge trade-off.
+
+\begin{table}[t]
+\centering
+\caption{Mixed precision by component (test, \%). $\Delta$: difference to the fp16 model, 95\% paired
+bootstrap CI. Trained rows: mean of three seeds.}
+\label{tab:vis}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Base precision & Macro & $\Delta$ vs fp16 & Weights \\
+\midrule
+fp16 & 76.8 & -- & 4213\,MiB \\
+NF4 (all) & 71.6 & $-5.2$ [$-7.8,-2.7$] & 1390\,MiB \\
+NF4, vision fp16 & 73.3 & $-3.5$ [$-5.7,-1.3$] & 2339\,MiB \\
+NF4, language fp16 & 74.8 & $-2.0$ [$-3.8,-0.3$] & 3265\,MiB \\
+\midrule
+dense16, NF4 & 78.4 & $+1.6$ [$-0.8,+4.0$] & 1444\,MiB \\
+dense16, vision fp16 & 78.6 & $+1.8$ [$-0.6,+4.1$] & 2393\,MiB \\
+moe\_seq, NF4 & 77.7 & $+0.9$ [$-1.4,+3.2$] & 1606\,MiB \\
+moe\_seq, vision fp16 & 78.0 & $+1.2$ [$-0.9,+3.4$] & 2555\,MiB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sensitivity-guided mixed precision}
+\label{sec:mixed}
+Following MoPEQ~\cite{chitty2025mopeq}, we split the frozen base into 89 units (32 vision blocks, the
+vision--language merger, and the attention and MLP of each of the 28 language layers; 1.97B parameters)
+and \DIFdelbegin \DIFdel{choose }\DIFdelend \DIFaddbegin \DIFadd{give each unit }\DIFaddend 2, 3, 4 or 8 bits \DIFdelbegin \DIFdel{per unit }\DIFdelend with HQQ~\cite{badri2023hqq} (group size 64). Sensitivity is measured
+\DIFdelbegin \DIFdel{in two ways }\DIFdelend on 32 training samples \DIFdelbegin \DIFdel{: }\DIFdelend \DIFaddbegin \DIFadd{either }\DIFaddend directly, as the KL divergence between the fp16 model and the model with
+only that unit \DIFdelbegin \DIFdel{quantised, and }\DIFdelend \DIFaddbegin \DIFadd{quantized, or }\DIFaddend with the HAWQ/MoPEQ proxy~\cite{dong2019hawq}\DIFdelbegin \DIFdel{, the }\DIFdelend \DIFaddbegin \DIFadd{: }\DIFaddend Hessian trace per parameter
+(Hutchinson\DIFdelbegin \DIFdel{estimate with }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend finite-difference Hessian-vector products, 16 samples at 256\,px, the most a T4 allows)
+times \DIFdelbegin \DIFdel{the quantisation }\DIFdelend \DIFaddbegin \DIFadd{quantization }\DIFaddend error. An exact knapsack \DIFdelbegin \DIFdel{then minimises the }\DIFdelend \DIFaddbegin \DIFadd{minimizes }\DIFaddend summed sensitivity at the memory of uniform 3, 3.5
+or 4 bits.
+
+\begin{table}[t]
+\centering
+\caption{Mixed precision of the base (test, \%). \DIFdelbeginFL \DIFdelFL{Quantised-part }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Quantized-part }\DIFaddendFL memory in MiB; trained rows: moe\_seq,
+mean of three seeds. $\Delta$ vs fp16 with 95\% paired bootstrap CI.}
+\label{tab:mopeq}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Base & Quant.\ MiB & Macro & $\Delta$ vs fp16 \\
+\midrule
+fp16 & -- & 76.8 & -- \\
+NF4 (bitsandbytes) & -- & 71.6 & $-5.2$ \\
+HQQ uniform 4-bit & 1059 & 74.0 & $-2.8$ \\
+HQQ uniform 3-bit & 823 & 66.8 & $-10.0$ \\
+KL-guided, 4 bit avg & 1055 & 75.2 & $-1.6$ \\
+KL-guided, 3.5 bit avg & 938 & 74.0 & $-2.8$ \\
+KL-guided, 3 bit avg & 821 & 69.0 & $-7.8$ \\
+Hessian-guided, 4 bit avg & 1055 & 58.6 & $-18.2$ \\
+Hessian-guided, 3 bit avg & 821 & 33.4 & $-43.4$ \\
+\midrule
+moe\_seq, NF4 & -- & 77.7 & $+0.9$ \\
+moe\_seq, HQQ 4-bit & 1059 & \textbf{79.6} & $+2.8$ [$+0.4,+5.2$] \\
+moe\_seq, KL 3.5 bit & 938 & 78.0 & $+1.2$ [$-1.4,+3.8$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=\textwidth]{figs/mopeq_bits.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=0.7\textwidth]{figs/mopeq_bits.pdf}
+\DIFaddendFL \caption{Top: measured KL sensitivity of \DIFdelbeginFL \DIFdelFL{each of }\DIFdelendFL the 89 \DIFdelbeginFL \DIFdelFL{quantisation }\DIFdelendFL units at 3 bits (log scale; vision blocks, \DIFdelbeginFL \DIFdelFL{the vision--language }\DIFdelendFL merger, then
+attention and MLP of each language layer). Bottom: bits per unit \DIFdelbeginFL \DIFdelFL{chosen by }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{from }\DIFaddendFL the \DIFdelbeginFL \DIFdelFL{exact }\DIFdelendFL knapsack at the memory of
+uniform 4, 3.5 and 3 bits, and \DIFdelbeginFL \DIFdelFL{by }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{from }\DIFaddendFL the Hessian proxy at 4 bits.}
+\label{fig:mopeqbits}
+\end{figure*}
+
+Before fine-tuning (Table~\ref{tab:mopeq}), KL-guided allocation beats uniform \DIFdelbegin \DIFdel{quantisation }\DIFdelend \DIFaddbegin \DIFadd{quantization }\DIFaddend at every
+budget (+1.2 points at 4 bits, +2.2 at 3; $p=0.13$ and $0.09$, \DIFdelbegin \DIFdel{so }\DIFdelend not individually significant on 600
+samples) and matches uniform 4-bit with 11\% less \DIFdelbegin \DIFdel{quantised }\DIFdelend \DIFaddbegin \DIFadd{quantized }\DIFaddend memory at 3.5 bits. \DIFdelbegin \DIFdel{The allocator protects the vision--language }\DIFdelend \DIFaddbegin \DIFadd{It protects the }\DIFaddend merger, the
+first and last language MLPs and the first vision block, and \DIFdelbegin \DIFdel{spends more bits on the vision encoder
+than on the languagemodel}\DIFdelend \DIFaddbegin \DIFadd{gives vision more bits than language}\DIFaddend ;
+spatial reasoning gains most (+6 points at \DIFdelbegin \DIFdel{the 4-bit budget}\DIFdelend \DIFaddbegin \DIFadd{4 bits}\DIFaddend ).
+
+The Hessian proxy fails: its plans lose 15--40 points \DIFdelbegin \DIFdel{against uniform quantisation, because }\DIFdelend \DIFaddbegin \DIFadd{to uniform quantization, as }\DIFaddend it rates several
+units \DIFdelbegin \DIFdel{as }\DIFdelend nearly insensitive and sends them to 2 bits, where the true \DIFdelbegin \DIFdel{damage (by KL) }\DIFdelend \DIFaddbegin \DIFadd{(KL) damage }\DIFaddend is 10--50 times that at 3
+bits. Its ranking correlates weakly with the measured KL (Spearman $\rho=0.17$--$0.27$),
+and 26 of the 89 trace estimates are not even positive (Fig.~\ref{fig:klhess}); clamped to zero, these
+units look free to \DIFdelbegin \DIFdel{quantise}\DIFdelend \DIFaddbegin \DIFadd{quantize}\DIFaddend . Fig.~\ref{fig:mopeqbits} shows the \DIFdelbegin \DIFdel{resulting }\DIFdelend plans side by side. \DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < \begin{figure}[t]
+%DIFDELCMD < \centering
+%DIFDELCMD < \includegraphics[width=0.75\columnwidth]{figs/kl_vs_hessian.pdf}
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+\DIFdelFL{Hessian-trace versus measured KL sensitivity of the 89 units at 3 bits. Units whose trace
+estimate is $\le 0$ are drawn at the floor of the plot.}}
+%DIFAUXCMD
+%DIFDELCMD < \label{fig:klhess}
+%DIFDELCMD < \end{figure}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend We blame the noisy
+\DIFdelbegin \DIFdel{, }\DIFdelend low-budget estimate and the second-order approximation at 2--3 bits, not Hessian-aware allocation\DIFdelbegin \DIFdel{itself}\DIFdelend ; on
+edge-scale compute a 20-minute \DIFdelbegin \DIFdel{direct }\DIFdelend KL probe is more reliable.
+
+\DIFaddbegin \begin{figure}[t]
+\centering
+\includegraphics[width=0.62\columnwidth]{figs/kl_vs_hessian.pdf}
+\caption{\DIFaddFL{Hessian trace vs.\ measured KL sensitivity of the 89 units at 3 bits; traces $\le 0$ are drawn
+at the floor.}}
+\label{fig:klhess}
+\end{figure}
+
+\DIFaddend After fine-tuning, moe\_seq on uniform HQQ 4-bit reaches 79.6\,$\pm$\,0.8 \DIFaddbegin \DIFadd{(chart 76.8, document 83.8,
+spatial 78.2)}\DIFaddend , significantly above the full-precision model ($p=0.01$) with 2.4$\times$ less weight
+memory (1724 vs 4213\,MiB; peak 1909 vs 4325\,MiB), and 1.9 points above the same recipe on NF4 (95\% CI
+$[+0.0,+3.8]$, $p=0.02$). On the KL-guided 3.5-bit base it reaches 78.0, saving 94\,MiB but losing 1.6
+points: as with the fp16 vision encoder\DIFdelbegin \DIFdel{above}\DIFdelend , the adapters absorb most \DIFdelbegin \DIFdel{of the quantisation }\DIFdelend \DIFaddbegin \DIFadd{quantization }\DIFaddend error, so a better uniform
+\DIFdelbegin \DIFdel{quantiser helps more than }\DIFdelend \DIFaddbegin \DIFadd{quantizer beats }\DIFaddend a cleverer allocation. HQQ \DIFdelbegin \DIFdel{dequantisation }\DIFdelend in PyTorch is about twice as slow as NF4 on the T4 (1.0 vs
+0.56\,s per answer), so NF4 \DIFdelbegin \DIFdel{remains }\DIFdelend \DIFaddbegin \DIFadd{stays }\DIFaddend our latency reference.
+
+\DIFaddbegin \subsection{\DIFadd{What the results mean in practice}}
+\DIFadd{A 1.9\,GB peak instead of 4.2\,GB lets the model run on 4\,GB entry-level laptop GPUs, where the
+original does not load, and leaves room for other software on larger cards; boards with 4--8\,GB of
+shared memory are a likely target, though untested. At about 3\,s per answer on the GTX~1650 it suits
+one-at-a-time questions: reading a field from a scanned invoice or form, taking a value from a
+chart in a report, or answering a left/right or near/far question in an assistive or robot application,
+offline and with no image sent to a server. It is too slow for video. As latency is mostly image
+encoding, the image size can be set per task: documents need 512\,px, spatial questions lose little at
+256\,px (Table~\ref{tab:eff}). A device switches tasks by loading another profile checkpoint, with no
+router at run time.
+}
+
+\DIFaddend \section{Conclusion}
+\label{sec:concl}
+\DIFdelbegin \DIFdel{Our sequence-level MoE-LoRA, trained }\DIFdelend \DIFaddbegin \DIFadd{Trained }\DIFaddend on one T4\DIFdelbegin \DIFdel{GPU, }\DIFdelend \DIFaddbegin \DIFadd{, our sequence-level MoE-LoRA }\DIFaddend achieves on held-out test data:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Better than full precision at \DIFdelbegin \DIFdel{less than }\DIFdelend \DIFaddbegin \DIFadd{under }\DIFaddend half the memory:} \DIFaddbegin \DIFadd{79.6 }\DIFaddend on an HQQ 4-bit base \DIFdelbegin \DIFdel{, MoE-LoRA
+scores 79.6 }\DIFdelend vs 76.8 for
+the \DIFdelbegin \DIFdel{original }\DIFdelend fp16 model ($+2.8$, $p=0.01$), \DIFdelbegin \DIFdel{with }\DIFdelend peak GPU memory \DIFdelbegin \DIFdel{cut from
+4.2\,GB to }\DIFdelend 1.9 \DIFaddbegin \DIFadd{vs 4.2}\DIFaddend \,GB; HQQ \DIFdelbegin \DIFdel{itself }\DIFdelend adds 1.9 points over NF4
+($p=0.02$). Only ours fits a 4\,GB GPU.
+\item \emph{\DIFdelbegin \DIFdel{Quantisation }\DIFdelend \DIFaddbegin \DIFadd{Quantization }\DIFaddend loss recovered:} adapters lift the 4-bit base from 71.6 to 77.7--79.6, and
+spatial reasoning from 60.5 to 75.8--78.2.
+\item \emph{Experts that find the tasks \DIFdelbegin \DIFdel{on their own}\DIFdelend \DIFaddbegin \DIFadd{unaided}\DIFaddend :} \DIFdelbegin \DIFdel{sequence-level routing carries }\DIFdelend 0.48 \DIFaddbegin \DIFadd{vs 0.05 }\DIFaddend bits of task information \DIFdelbegin \DIFdel{against 0.05 for token-level }\DIFdelend \DIFaddbegin \DIFadd{for token
+}\DIFaddend routing, with no task labels, at the accuracy of dense LoRA.
+\item \emph{Zero deployment overhead:} folded checkpoints lose 0.2 points and run on the GTX~1650 at \DIFdelbegin \DIFdel{exactly }\DIFdelend the
+base model's \DIFaddbegin \DIFadd{exact }\DIFaddend cost (2054\,MiB, 18.8 tokens/s)\DIFdelbegin \DIFdel{; keeping the router would cost }\DIFdelend \DIFaddbegin \DIFadd{, vs }\DIFaddend 11\% more memory and 24\% slower decoding \DIFdelbegin \DIFdel{. }\DIFdelend \DIFaddbegin \DIFadd{with the
+router; }\DIFaddend fp32 compute cuts \DIFdelbegin \DIFdel{its }\DIFdelend time to first token from 12.8 to 3.0\,s.
+\item \emph{Fewer image tokens:} at 256\,px (45\% fewer tokens, about 35\% shorter training) MoE-LoRA
+stays within noise of the fp16 model and 1.2 points ahead of dense LoRA.
+\item \emph{Where precision matters:} the language model causes 3.2 and the vision encoder 1.7 of the 5.2
+points lost to 4-bit; KL-guided \DIFdelbegin \DIFdel{per-layer }\DIFdelend bits help the untuned model by 1.2--2.2 points, a cheap Hessian estimate
+fails, and after fine-tuning a good uniform \DIFdelbegin \DIFdel{quantiser is the bestchoice}\DIFdelend \DIFaddbegin \DIFadd{quantizer is best}\DIFaddend .
+\end{itemize}
+Limitations: three tasks of 400 training samples, one 2B backbone, task profiles that assume the task is
+known, and HQQ being slower than NF4 in PyTorch. Expert-level mixed precision as in MoPEQ gives little
+here, \DIFdelbegin \DIFdel{because }\DIFdelend \DIFaddbegin \DIFadd{as }\DIFaddend our experts are 2.3\% of the parameters and \DIFdelbegin \DIFdel{are folded away. We expect it to }\DIFdelend \DIFaddbegin \DIFadd{folded away; it should }\DIFaddend matter when experts are a
+large share of the weights: pretrained MoE VLMs, larger \DIFdelbegin \DIFdel{experts that must stay unfolded }\DIFdelend \DIFaddbegin \DIFadd{unfolded experts}\DIFaddend , or 10B-scale backbones where a
+few gigabytes decide whether a model fits on an edge device.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
