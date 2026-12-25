@@ -9,6 +9,9 @@
 \usepackage{booktabs,multirow}
 % no hyperref: EDAS rejects PDF links and bookmarks
 \usepackage{url}
+% IEEE copyright notice, bottom left of the first page (IITCEE 2027 camera-ready)
+\usepackage{eso-pic}
+\newcommand{\copyrightnotice}{\AddToShipoutPictureBG*{\AtPageLowerLeft{\put(\LenToUnit{0.68in},\LenToUnit{0.42in}){\fontsize{9}{11}\selectfont\rmfamily 979-8-3195-3775-1/27/\$31.00~\copyright2027 IEEE}}}}
 % Camera-ready copy with author names. For an anonymous review copy, compile with
 %   pdflatex "\def\blindreview{}\input{main}"
 % second row of author blocks, centred like the first
@@ -61,6 +64,7 @@ vickysuri@nsut.ac.in}
 \IEEEaftertitletext{\vspace{-1.6\baselineskip}}
 
 \maketitle
+\ifdefined\blindreview\else\copyrightnotice\fi
 
 \begin{abstract}
 Vision-language models (VLMs) can read documents and charts and reason about scenes, but they are large,
